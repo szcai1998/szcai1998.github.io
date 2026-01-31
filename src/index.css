@@ -1,9 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif; /* A more common sans-serif font */
+  font-family: 'Roboto Mono', monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f8f9fa; /* Light background for the entire page */
+  color: white; /* Default text color */
 }
 
 /* Optional: Add some padding to sections to prevent content from touching edges */

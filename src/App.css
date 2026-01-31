@@ -1,0 +1,10 @@
+.App {
+  text-align: center;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  color: white; /* Default text color for the dark theme */
+}
