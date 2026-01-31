@@ -18,9 +18,11 @@ function HomePage() {
           Guiding you to understand, use, and integrate AI into your daily work and life.
           We empower humans to do essential work, assisted by AI tools, fostering a future in Centaur.
         </p>
-        <Button variant="outline-light" size="lg" as={Link} to="/products">
-          Explore Our Products
-        </Button>
+        <Link to="/products">
+          <Button variant="outline-light" size="lg">
+            Explore Our Products
+          </Button>
+        </Link>
       </Container>
     </div>
   );
