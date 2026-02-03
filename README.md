@@ -9,7 +9,36 @@ Currently, two official plugins are available:
 
 ## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Architecture & Deployment
+
+This project uses a dual-deployment strategy. Understanding the branch structure is key to managing your deployments.
+
+### Branch Structure
+
+*   `main` (The **Source** Branch):
+    *   Contains the actual source code (React, TypeScript, Vite config).
+    *   **Action**: You should validly commit and push your changes here.
+    *   **Vercel**: Deploys automatically from this branch.
+    
+*   `gh-pages` (The **Build** Branch):
+    *   Contains only the *compiled* static files (HTML, CSS, JS bundles).
+    *   **DO NOT EDIT MANUALLY**. This branch is automatically overwritten by the GitHub Action whenever you push to `main`.
+    *   **GitHub Pages**: Serves the website from this branch.
+
+### Deployment Pipelines
+
+1.  **Vercel (Recommended)**
+    *   **Source**: `main` branch.
+    *   **Command**: `npm run build` (runs `vite build`).
+    *   **Configuration**: The `vercel.json` file ensures Vercel *ignores* the `gh-pages` branch to prevent build errors.
+
+2.  **GitHub Pages**
+    *   **Source**: `gh-pages` branch.
+    *   **Process**: 
+        1. You push code to `main`.
+        2. GitHub Action (`.github/workflows/deploy.yml`) builds the project.
+        3. The action pushes the result to the `gh-pages` branch.
+        4. GitHub Pages serves that static content.
 
 ## Expanding the ESLint configuration
 
