@@ -26,13 +26,15 @@ const CentaurPage = () => {
                     animate="visible"
                     variants={fadeIn}
                 >
-                    <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                        The <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-accent">Centaur Approach</span>
-                    </h1>
-                    <p className="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto">
-                        Half AI, Half Human, Fully Optimized. <br />
-                        Moving beyond prompts to build resilient, high-impact solutions.
-                    </p>
+                    <div className="inline-block bg-brand-charcoal/80 backdrop-blur-md p-6 rounded-3xl border border-white/5 shadow-2xl">
+                        <h1 className="text-4xl md:text-6xl font-bold mb-6">
+                            The <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-accent">Centaur Approach</span>
+                        </h1>
+                        <p className="text-xl md:text-2xl text-slate-200 max-w-3xl mx-auto font-medium drop-shadow-md">
+                            Half AI, Half Human, Fully Optimized. <br />
+                            Moving beyond prompts to build resilient, high-impact solutions.
+                        </p>
+                    </div>
                 </motion.div>
             </div>
 
@@ -258,7 +260,7 @@ const CentaurPage = () => {
                     </AnimatePresence>
                 </div>
             </div>
-        </div>
+        </div >
     );
 };
 

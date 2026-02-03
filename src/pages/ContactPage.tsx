@@ -57,7 +57,7 @@ const ContactPage = () => {
                                     </div>
                                     <div>
                                         <p className="text-sm text-slate-500 uppercase tracking-wider font-bold mb-1">Email</p>
-                                        <a href="mailto:hello@aivise.com" className="text-xl font-bold text-white hover:text-brand-blue transition-colors">hello@aivise.com</a>
+                                        <a href="mailto:szcai1998@gmail.com" className="text-xl font-bold text-white hover:text-brand-blue transition-colors">szcai1998@gmail.com</a>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-6 group">
@@ -66,7 +66,7 @@ const ContactPage = () => {
                                     </div>
                                     <div>
                                         <p className="text-sm text-slate-500 uppercase tracking-wider font-bold mb-1">HQ</p>
-                                        <p className="text-xl font-bold text-white">San Francisco, CA</p>
+                                        <p className="text-xl font-bold text-white">Maastricht, NL</p>
                                     </div>
                                 </div>
                             </div>

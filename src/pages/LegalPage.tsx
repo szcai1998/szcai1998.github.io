@@ -88,7 +88,7 @@ const LegalPage = () => {
                                 </ul>
 
                                 <h3>5. Contact</h3>
-                                <p>For privacy inquiries, please contact: <a href="mailto:privacy@aivise.com" className="text-brand-blue hover:underline">privacy@aivise.com</a></p>
+
                             </div>
                         )}
 
@@ -124,11 +124,10 @@ const LegalPage = () => {
                                 <p>Required for operations in DACH region.</p>
                                 <p>
                                     <strong>AIvise Inc.</strong><br />
-                                    123 Innovation Dr.<br />
-                                    San Francisco, CA 94103<br />
-                                    USA
+                                    Maastricht<br />
+                                    The Netherlands
                                 </p>
-                                <p><strong>Contact:</strong> hello@aivise.com</p>
+                                <p><strong>Contact:</strong> szcai1998@gmail.com</p>
                             </div>
                         )}
                     </motion.div>
