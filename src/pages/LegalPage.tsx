@@ -18,7 +18,7 @@ const LegalPage = () => {
                 <div className="flex gap-4 mb-12 border-b border-slate-700">
                     <button
                         onClick={() => setActiveTab('privacy')}
-                        className={`pb-4 px-2 text-sm font-bold uppercase tracking-wider transition-all relative ${activeTab === 'privacy' ? 'text-brand-blue' : 'text-slate-500 hover:text-slate-300'
+                        className={`pb-4 px-2 text-sm font-bold uppercase tracking-wider transition-all relative ${activeTab === 'privacy' ? 'text-brand-blue' : 'text-slate-400 hover:text-slate-200'
                             }`}
                     >
                         Privacy Policy
@@ -28,7 +28,7 @@ const LegalPage = () => {
                     </button>
                     <button
                         onClick={() => setActiveTab('terms')}
-                        className={`pb-4 px-2 text-sm font-bold uppercase tracking-wider transition-all relative ${activeTab === 'terms' ? 'text-brand-blue' : 'text-slate-500 hover:text-slate-300'
+                        className={`pb-4 px-2 text-sm font-bold uppercase tracking-wider transition-all relative ${activeTab === 'terms' ? 'text-brand-blue' : 'text-slate-400 hover:text-slate-200'
                             }`}
                     >
                         Terms of Service
@@ -38,7 +38,7 @@ const LegalPage = () => {
                     </button>
                     <button
                         onClick={() => setActiveTab('impressum')}
-                        className={`pb-4 px-2 text-sm font-bold uppercase tracking-wider transition-all relative ${activeTab === 'impressum' ? 'text-brand-blue' : 'text-slate-500 hover:text-slate-300'
+                        className={`pb-4 px-2 text-sm font-bold uppercase tracking-wider transition-all relative ${activeTab === 'impressum' ? 'text-brand-blue' : 'text-slate-400 hover:text-slate-200'
                             }`}
                     >
                         Impressum
