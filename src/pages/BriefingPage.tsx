@@ -21,14 +21,14 @@ const BriefingPage = () => {
                     transition={{ duration: 0.6 }}
                     className="relative z-10"
                 >
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/20 mb-6">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/20 mb-6 backdrop-blur-sm">
                         <Activity size={14} className="text-brand-blue" />
                         <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">Intelligence Stream</span>
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
-                        The Speed of <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-accent">Evolution</span>
+                    <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight drop-shadow-lg">
+                        The Speed of <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-accent drop-shadow-sm">Evolution</span>
                     </h1>
-                    <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+                    <p className="text-xl text-slate-300 max-w-2xl mx-auto drop-shadow-md font-medium">
                         Understanding the trajectory of AI is the only way to stay ahead of it.
                     </p>
                 </motion.div>
@@ -40,15 +40,15 @@ const BriefingPage = () => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
-                    className="bg-slate-800/50 border border-slate-700 p-8 rounded-3xl"
+                    className="bg-slate-950/80 backdrop-blur-md border border-slate-700/50 p-8 rounded-3xl shadow-xl"
                 >
                     <div className="flex items-start gap-4">
                         <div className="p-3 bg-brand-accent/10 rounded-xl text-brand-accent shrink-0">
                             <Zap className="w-6 h-6" />
                         </div>
                         <div>
-                            <h2 className="text-2xl font-bold mb-4">Why Now?</h2>
-                            <p className="text-slate-400 leading-relaxed mb-4">
+                            <h2 className="text-2xl font-bold mb-4 text-white">Why Now?</h2>
+                            <p className="text-slate-300 leading-relaxed mb-4">
                                 For decades, AI was a niche academic field. Today, it is an operating system.
                                 The convergence of massive compute, reasoning models, and agentic workflows has created
                                 a momentary gap between what is possible and what is widely adopted.
@@ -78,7 +78,7 @@ const BriefingPage = () => {
                         >
                             {/* Content Side */}
                             <div className="w-full md:w-1/2 pl-12 md:pl-0">
-                                <div className="bg-brand-charcoal border border-slate-700 hover:border-brand-blue/30 p-6 rounded-2xl relative group transition-colors">
+                                <div className="bg-slate-900/90 backdrop-blur-sm border border-slate-700 hover:border-brand-blue/30 p-6 rounded-2xl relative group transition-colors shadow-lg">
                                     <span className="text-xs font-bold text-brand-blue uppercase tracking-wider mb-2 block">
                                         {item.category}
                                     </span>
@@ -100,7 +100,7 @@ const BriefingPage = () => {
 
                             {/* Year Side */}
                             <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${index % 2 === 0 ? 'md:text-right md:pr-12' : 'md:text-left md:pl-12'}`}>
-                                <h3 className="text-4xl font-bold text-slate-700 select-none font-heading">{item.year}</h3>
+                                <h3 className="text-4xl font-bold text-slate-500 select-none font-heading drop-shadow-md">{item.year}</h3>
                             </div>
                         </motion.div>
                     ))}
@@ -108,14 +108,16 @@ const BriefingPage = () => {
             </div>
 
             {/* CTA */}
-            <div className="text-center mt-24">
-                <p className="text-slate-400 mb-6">Don't just watch history happen.</p>
-                <a
-                    href="/contact"
-                    className="inline-flex items-center gap-2 text-brand-blue hover:text-brand-accent font-bold transition-colors"
-                >
-                    Prepare your organization <ArrowRight className="w-4 h-4" />
-                </a>
+            <div className="text-center mt-24 mb-12">
+                <div className="inline-block bg-slate-900/80 backdrop-blur-sm px-8 py-6 rounded-2xl border border-white/5">
+                    <p className="text-slate-200 text-lg font-medium mb-4">Don't just watch history happen.</p>
+                    <a
+                        href="/contact"
+                        className="inline-flex items-center gap-2 text-brand-blue hover:text-brand-accent font-bold text-xl transition-colors"
+                    >
+                        Prepare your organization <ArrowRight className="w-5 h-5" />
+                    </a>
+                </div>
             </div>
         </div>
     );

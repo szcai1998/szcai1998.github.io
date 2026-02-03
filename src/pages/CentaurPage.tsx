@@ -177,7 +177,7 @@ const CentaurPage = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -10 }}
                                 transition={{ duration: 0.4 }}
-                                className="bg-gradient-to-br from-brand-charcoal to-brand-dark border border-white/10 p-10 rounded-3xl"
+                                className="bg-slate-950/90 backdrop-blur-md border border-white/10 p-10 rounded-3xl shadow-2xl"
                             >
                                 <div className="flex items-start gap-6">
                                     <div className="p-4 bg-emerald-500/10 rounded-2xl text-emerald-400 hidden sm:block">
@@ -185,7 +185,7 @@ const CentaurPage = () => {
                                     </div>
                                     <div>
                                         <h3 className="text-2xl font-bold mb-4 text-white">Academic Deep Dive</h3>
-                                        <p className="text-slate-400 mb-6 leading-relaxed">
+                                        <p className="text-slate-300 mb-6 leading-relaxed">
                                             Focus on literature review acceleration, thesis structuring, and data analysis assistance.
                                             We teach you how to use AI as a tireless research assistant that respects academic integrity.
                                         </p>
@@ -220,7 +220,7 @@ const CentaurPage = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -10 }}
                                 transition={{ duration: 0.4 }}
-                                className="bg-gradient-to-br from-brand-charcoal to-brand-dark border border-white/10 p-10 rounded-3xl"
+                                className="bg-slate-950/90 backdrop-blur-md border border-white/10 p-10 rounded-3xl shadow-2xl"
                             >
                                 <div className="flex items-start gap-6">
                                     <div className="p-4 bg-brand-accent/10 rounded-2xl text-brand-accent hidden sm:block">
@@ -228,7 +228,7 @@ const CentaurPage = () => {
                                     </div>
                                     <div>
                                         <h3 className="text-2xl font-bold mb-4 text-white">Enterprise ROI & Productivity</h3>
-                                        <p className="text-slate-400 mb-6 leading-relaxed">
+                                        <p className="text-slate-300 mb-6 leading-relaxed">
                                             Focus on immediate productivity gains, secure internal data handling, and custom workflow automation.
                                             We help teams build "Centaur Squads" that outperform traditional hierarchies.
                                         </p>
