@@ -61,6 +61,10 @@ header.essay-hero {
   object-fit: cover;
 }
 
+table.benchmark-table { min-width: 0; }
+.benchmark-table th,
+.benchmark-table td { overflow-wrap: normal; }
+
 @media (min-width: 48rem) {
   header.essay-hero {
     background-image:
@@ -74,6 +78,8 @@ header.essay-hero {
   header.essay-hero { padding-inline: 1rem; }
   .essay-cover { aspect-ratio: 2.3 / 1; border-radius: 0.55rem; }
   .essay-cover img { object-fit: contain; }
+  .benchmark-table th,
+  .benchmark-table td { padding: 0.55rem 0.4rem; }
 }
 
 @media print {
