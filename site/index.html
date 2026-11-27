@@ -4,57 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sage Cai’s personal technology blog. Illustrated essays on robotics, AI, and the engineering behind them.">
+  <meta name="theme-color" content="#080e19">
   <title>Technology Blog | Sage Cai</title>
   <link rel="stylesheet" href="/blog/styles.css">
+  <script src="/blog/home.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-name" href="/" aria-current="page">Sage Cai</a>
-      <nav aria-label="Site">
-        <a href="https://centauracademy.nl/">Centaur Academy</a>
-        <a href="https://github.com/szcai1998">GitHub</a>
+      <a class="site-name" href="/" aria-current="page">
+        <span class="site-mark" aria-hidden="true"></span>
+        Sage Cai
+      </a>
+      <nav class="site-links" aria-label="Site">
+        <a href="https://centauracademy.nl/">Centaur Academy<span class="icon-arrow external" aria-hidden="true"></span></a>
+        <a href="https://github.com/szcai1998">GitHub<span class="icon-arrow external" aria-hidden="true"></span></a>
       </nav>
     </div>
   </header>
+
   <main class="container">
     <section class="intro" aria-labelledby="blog-title">
-      <h1 id="blog-title">Technology blog</h1>
-      <p>My notes and illustrated essays on robotics, AI, and the engineering behind them.</p>
+      <div class="intro-copy">
+        <p class="intro-label">Sage Cai’s technology blog</p>
+        <h1 id="blog-title">Intelligent<br><span>systems.</span></h1>
+        <p class="intro-description">Illustrated essays on AI, robotics, and the engineering behind machines that learn and act.</p>
+        <a class="intro-link" href="#essays">Browse essays <span class="icon-arrow arrow-down" aria-hidden="true"></span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="/blog/orbital-instrument.webp" width="960" height="720" alt="" fetchpriority="high">
+      </div>
     </section>
 
-    <div class="dashboard">
+    <div class="dashboard" id="essays">
       <nav class="topics" aria-labelledby="topics-title">
-        <h2 id="topics-title">Topics</h2>
+        <h2 id="topics-title">Browse by topic</h2>
         <ul>
-          <li><a href="#ai">AI</a></li>
-          <li><a href="#robotics">Robotics</a></li>
+          <li><a href="#essays"><span class="topic-dot dot-all" aria-hidden="true"></span>All essays<span class="topic-count"></span></a></li>
+          <li><a href="#ai"><span class="topic-dot dot-models" aria-hidden="true"></span>World models<span class="topic-count"></span></a></li>
+          <li><a href="#robotics"><span class="topic-dot dot-robotics" aria-hidden="true"></span>Robotics &amp; control<span class="topic-count"></span></a></li>
         </ul>
       </nav>
-      <section aria-labelledby="articles-title">
-        <h2 id="articles-title">Articles</h2>
-        <section class="topic" aria-labelledby="ai">
-          <h3 class="topic-heading" id="ai">AI</h3>
+      <section class="essay-feed" aria-labelledby="articles-title">
+        <h2 id="articles-title">Research essays</h2>
+        <section class="topic topic-models" aria-labelledby="ai">
+          <h3 class="topic-heading" id="ai">World models</h3>
           <ul class="article-list">
             <li>
               <article>
                 <p class="post-meta"><time datetime="2026-09-13">Sep 13, 2026</time></p>
-                <h4><a href="/blog/modern-world-models/">The Story of Modern World Models</a></h4>
+                <h4><a href="/blog/modern-world-models/">The Story of Modern World Models <span class="post-arrow" aria-hidden="true"><span class="icon-arrow"></span></span></a></h4>
                 <p class="subtitle">From learned dynamics to imagination, causal reasoning and physical intelligence</p>
-                <p>An illustrated technical essay on predictive intelligence, JEPA, neural simulation, and model-based planning.</p>
+                <p class="post-summary">An illustrated technical essay on predictive intelligence, JEPA, neural simulation, and model-based planning.</p>
               </article>
             </li>
           </ul>
         </section>
-        <section class="topic" aria-labelledby="robotics">
-          <h3 class="topic-heading" id="robotics">Robotics</h3>
+        <section class="topic topic-robotics" aria-labelledby="robotics">
+          <h3 class="topic-heading" id="robotics">Robotics &amp; control</h3>
           <ul class="article-list">
             <li>
               <article>
                 <p class="post-meta"><time datetime="2026-08-07">Aug 7, 2026</time></p>
-                <h4><a href="/blog/modern-robotics/">The Story of Modern Robotics</a></h4>
+                <h4><a href="/blog/modern-robotics/">The Story of Modern Robotics <span class="post-arrow" aria-hidden="true"><span class="icon-arrow"></span></span></a></h4>
                 <p class="subtitle">From programmed machines to physical intelligence</p>
-                <p>Illustrated explanations of robot foundation models, world-action models, and the tradeoffs behind getting robots to act reliably.</p>
+                <p class="post-summary">Illustrated explanations of robot foundation models, world-action models, and the tradeoffs behind getting robots to act reliably.</p>
               </article>
             </li>
           </ul>
@@ -62,6 +76,7 @@
       </section>
     </div>
   </main>
-  <footer class="container">Sage Cai</footer>
+
+  <footer class="container site-footer">Sage Cai</footer>
 </body>
 </html>

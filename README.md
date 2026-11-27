@@ -16,7 +16,7 @@ Open `http://localhost:8000/` to see the dashboard. The original `/blog/` URL re
 
 1. Put the article HTML at `site/blog/<slug>/index.html`. Save any supporting files in the same directory.
 2. Link back to `/` from the article.
-3. Add the article to the appropriate topic in `site/index.html`. For a new topic, add a heading and a matching link under Topics.
+3. Add the article to the appropriate topic in `site/index.html`. For a new topic, use an existing topic section as a template and add a matching link under Browse by topic.
 4. Preview the dashboard and the article locally before pushing.
 
 ## Deploy
