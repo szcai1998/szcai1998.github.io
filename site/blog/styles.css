@@ -8,6 +8,7 @@
   --muted: #a0afc8;
   --line: #25334b;
   --accent: #bccaff;
+  --mathematics: #b6d7b9;
   --agents: #d6bdf5;
   --models: #bccaff;
   --robotics: #9ccfda;
@@ -166,6 +167,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
 .topic-dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; }
 .dot-all { border: 1px solid var(--secondary); }
+.dot-math { background: var(--mathematics); }
 .dot-agents { background: var(--agents); }
 .dot-models { background: var(--models); }
 .dot-robotics { background: var(--robotics); }
@@ -187,6 +189,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   line-height: 1.25;
 }
 .topic:not([hidden]) + .topic { margin-top: 1.35rem; }
+.topic-math { --topic-accent: var(--mathematics); }
 .topic-agents { --topic-accent: var(--agents); }
 .topic-models { --topic-accent: var(--models); }
 .topic-robotics { --topic-accent: var(--robotics); }

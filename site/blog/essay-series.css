@@ -35,6 +35,16 @@ header.essay-hero {
   color: #c0ceff;
 }
 
+.essay-hero .hero-mark {
+  --ink: var(--essay-ink);
+  --muted: var(--essay-muted);
+  --blue: #9bc6f0;
+  --purple: #c9aff3;
+  --accent: #8edbd2;
+  border-radius: 0.75rem;
+  background: #080e19b3;
+}
+
 .essay-cover {
   aspect-ratio: 3 / 1;
   overflow: hidden;
@@ -63,6 +73,7 @@ header.essay-hero {
 @media (max-width: 40rem) {
   header.essay-hero { padding-inline: 1rem; }
   .essay-cover { aspect-ratio: 2.3 / 1; border-radius: 0.55rem; }
+  .essay-cover img { object-fit: contain; }
 }
 
 @media print {
