@@ -6,6 +6,7 @@
   <meta name="description" content="Sage Cai’s personal technology blog. Illustrated essays on robotics, AI, and the engineering behind them.">
   <meta name="theme-color" content="#080e19">
   <title>Technology Blog | Sage Cai</title>
+  <link rel="icon" type="image/png" href="/blog/manifold-mark.png">
   <link rel="stylesheet" href="/blog/styles.css">
   <script src="/blog/home.js" defer></script>
 </head>
@@ -13,7 +14,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-name" href="/" aria-current="page">
-        <span class="site-mark" aria-hidden="true"></span>
+        <img class="site-mark" src="/blog/manifold-mark.png" width="96" height="96" alt="">
         Sage Cai
       </a>
       <nav class="site-links" aria-label="Site">
@@ -23,20 +24,23 @@
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="intro" aria-labelledby="blog-title">
-      <div class="intro-copy">
-        <p class="intro-label">Sage Cai’s technology blog</p>
-        <h1 id="blog-title">Intelligent<br><span>systems.</span></h1>
-        <p class="intro-description">Illustrated essays on AI, robotics, and the engineering behind machines that learn and act.</p>
-        <a class="intro-link" href="#essays">Browse essays <span class="icon-arrow arrow-down" aria-hidden="true"></span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <img src="/blog/orbital-instrument.webp" width="960" height="720" alt="" fetchpriority="high">
+      <picture class="hero-art" aria-hidden="true">
+        <source media="(max-width: 40rem)" srcset="/blog/spacetime-mobile.webp">
+        <img src="/blog/spacetime.webp" srcset="/blog/spacetime-medium.webp 960w, /blog/spacetime.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+      </picture>
+      <div class="container intro-inner">
+        <div class="intro-copy">
+          <p class="intro-label">Sage Cai’s technology blog</p>
+          <h1 id="blog-title">Intelligent<br><span>systems.</span></h1>
+          <p class="intro-description">Illustrated essays on AI, robotics, and the engineering behind machines that learn and act.</p>
+          <a class="intro-link" href="#essays">Browse essays <span class="icon-arrow arrow-down" aria-hidden="true"></span></a>
+        </div>
       </div>
     </section>
 
-    <div class="dashboard" id="essays">
+    <div class="container dashboard" id="essays">
       <nav class="topics" aria-labelledby="topics-title">
         <h2 id="topics-title">Browse by topic</h2>
         <ul>

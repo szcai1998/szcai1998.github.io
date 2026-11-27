@@ -28,20 +28,3 @@ function showSelectedTopic() {
 
 showSelectedTopic();
 window.addEventListener('hashchange', showSelectedTopic);
-
-const art = document.querySelector('.hero-art');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-art.addEventListener('pointermove', (event) => {
-  if (reduceMotion.matches || event.pointerType !== 'mouse') return;
-  const bounds = art.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  art.style.setProperty('--tilt-x', `${y * -8}deg`);
-  art.style.setProperty('--tilt-y', `${x * 10}deg`);
-});
-
-art.addEventListener('pointerleave', () => {
-  art.style.removeProperty('--tilt-x');
-  art.style.removeProperty('--tilt-y');
-});
