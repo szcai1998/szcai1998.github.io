@@ -1,21 +1,18 @@
-import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { Mail, MapPin, Send, MessageSquare, Building, User } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SEOHead from '../components/SEOHead';
 
-const ContactPage = () => {
-    const location = useLocation();
-    const [inquiryType, setInquiryType] = useState('Workshop');
+const legacyInquiryTypes = new Map([
+    ['Consulting', 'Startup Consulting'],
+    ['Workshop (Academic)', 'Workshop'],
+    ['Consulting (Corporate)', 'Corporate Training'],
+]);
 
-    // Auto-select inquiry type based on URL query param
-    useEffect(() => {
-        const params = new URLSearchParams(location.search);
-        const type = params.get('type');
-        if (type) {
-            setInquiryType(type);
-        }
-    }, [location]);
+const ContactPage = () => {
+    const [searchParams] = useSearchParams();
+    const requestedType = searchParams.get('type') ?? 'Workshop';
+    const inquiryType = legacyInquiryTypes.get(requestedType) ?? requestedType;
 
     return (
         <div className="bg-brand-charcoal min-h-screen text-slate-100 pt-32 pb-24 px-6">
@@ -109,11 +106,11 @@ const ContactPage = () => {
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Inquiry Type</label>
                                 <div className="relative">
                                     <select
+                                        key={inquiryType}
                                         className="w-full bg-brand-charcoal border border-slate-700 rounded-xl px-4 py-3 outline-none focus:border-brand-blue text-white appearance-none cursor-pointer"
-                                        value={inquiryType}
-                                        onChange={(e) => setInquiryType(e.target.value)}
+                                        defaultValue={inquiryType}
                                     >
-                                        <option value="Workshop">Workshop Inquery</option>
+                                        <option value="Workshop">Workshop Inquiry</option>
                                         <option value="Startup Consulting">Startup Consulting</option>
                                         <option value="Corporate Training">Corporate Training</option>
                                         <option value="Keynote Speaking">Keynote Speaking</option>

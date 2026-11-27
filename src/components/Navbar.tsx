@@ -1,17 +1,12 @@
-import React from 'react';
+import { useState } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo2.webp';
 
-interface NavbarProps {
-    mobileMenuOpen: boolean;
-    setMobileMenuOpen: (open: boolean) => void;
-    isScrolled: boolean;
-}
-
-const Navbar: React.FC<NavbarProps> = ({ mobileMenuOpen, setMobileMenuOpen, isScrolled }) => {
+const Navbar = ({ isScrolled }: { isScrolled: boolean }) => {
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const location = useLocation();
-    const activePage = location.pathname;
+    const activePage = location.pathname.replace(/\/$/, '') || '/';
 
     const navLinkClass = (path: string) =>
         `text-sm font-medium transition-colors hover:text-brand-blue ${activePage === path ? 'text-brand-blue font-bold' : 'text-slate-300'}`;
@@ -38,6 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({ mobileMenuOpen, setMobileMenuOpen, isSc
                     <Link to="/" className={navLinkClass('/')}>Home</Link>
                     <Link to="/centaur" className={navLinkClass('/centaur')}>Centaur Model</Link>
                     <Link to="/briefing" className={navLinkClass('/briefing')}>Briefing</Link>
+                    <a href="/blog/" className="text-sm font-medium text-slate-300 transition-colors hover:text-brand-blue">Blog</a>
 
                     <Link to="/contact" className="bg-white text-brand-charcoal px-5 py-2 rounded-full font-bold text-sm hover:bg-brand-blue hover:text-white transition-all hover:scale-105 shadow-lg active:scale-95 flex items-center gap-2 group">
                         Start Now <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -45,6 +41,9 @@ const Navbar: React.FC<NavbarProps> = ({ mobileMenuOpen, setMobileMenuOpen, isSc
                 </div>
 
                 <button
+                    type="button"
+                    aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={mobileMenuOpen}
                     className="md:hidden text-white"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 >
@@ -57,6 +56,7 @@ const Navbar: React.FC<NavbarProps> = ({ mobileMenuOpen, setMobileMenuOpen, isSc
                     <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-white font-medium text-lg">Home</Link>
                     <Link to="/centaur" onClick={() => setMobileMenuOpen(false)} className="text-white font-medium text-lg">Centaur Model</Link>
                     <Link to="/briefing" onClick={() => setMobileMenuOpen(false)} className="text-white font-medium text-lg">Briefing</Link>
+                    <a href="/blog/" className="text-white font-medium text-lg">Blog</a>
                     <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="bg-brand-blue text-white py-3 rounded-xl font-bold">Start Now</Link>
                 </div>
             )}

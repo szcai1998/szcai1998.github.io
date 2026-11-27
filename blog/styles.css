@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fcfcf9;
+  --card: #fff;
+  --ink: #192a3b;
+  --muted: #526273;
+  --line: #d6dfe4;
+  --accent: #126e79;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121b24;
+    --card: #192632;
+    --ink: #e5edf2;
+    --muted: #a9b7c4;
+    --line: #354654;
+    --accent: #70d1cd;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.container { width: min(65rem, 100% - 3rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.intro { padding-block: clamp(2.75rem, 8vw, 5rem) 2.5rem; }
+.intro h1 { margin: 0; font: 400 clamp(2.75rem, 7vw, 5.25rem)/1.05 var(--serif); letter-spacing: -0.045em; }
+.intro p { max-width: 35rem; margin: 1rem 0 0; color: var(--muted); font-size: 1.125rem; }
+.dashboard { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; padding-block: 1.75rem 4rem; border-top: 1px solid var(--line); }
+.dashboard h2 { margin: 0 0 0.75rem; font-size: 1rem; }
+.dashboard ul { list-style: none; margin: 0; padding: 0; }
+.topic-heading { color: var(--muted); font-size: 0.875rem; font-weight: 500; margin: 0 0 0.75rem; }
+.article-list { display: grid; gap: 1rem; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: clamp(1.15rem, 4vw, 2rem); }
+article h4 { margin: 0; font: 400 clamp(1.75rem, 4vw, 2.5rem)/1.15 var(--serif); }
+article h4 a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
+article h4 a:hover { color: var(--accent); }
+article p { margin: 0.65rem 0 0; color: var(--muted); }
+article .subtitle { color: var(--ink); }
+article .post-meta { margin: 0 0 0.6rem; font-size: 0.875rem; }
+footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+
+@media (max-width: 36rem) {
+  .container { width: calc(100% - 2rem); }
+  .dashboard { grid-template-columns: 1fr; }
+}

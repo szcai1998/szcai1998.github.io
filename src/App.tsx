@@ -13,7 +13,6 @@ import LegalPage from './pages/LegalPage';
 import './App.css';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
 
@@ -25,18 +24,13 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setMobileMenuOpen(false);
   }, [location.pathname]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-yellow-200 selection:text-blue-900 overflow-x-hidden relative">
       <SEOHead />
       <Background />
-      <Navbar
-        mobileMenuOpen={mobileMenuOpen}
-        setMobileMenuOpen={setMobileMenuOpen}
-        isScrolled={isScrolled}
-      />
+      <Navbar key={location.pathname} isScrolled={isScrolled} />
 
       {children}
 

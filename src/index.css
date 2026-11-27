@@ -39,13 +39,3 @@
     @apply bg-brand-slate/50 rounded-full hover:bg-brand-blue/50 transition-colors;
   }
 }
-
-@layer utilities {
-  .clip-centaur {
-    clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
-  }
-
-  .text-glow {
-    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-  }
-}

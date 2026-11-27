@@ -40,18 +40,6 @@
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .animate-orbit-1 {
   animation: orbit-1 15s ease-in-out infinite;
 }
@@ -62,9 +50,4 @@
 
 .animate-fade-in-down {
   animation: fadeInDown 0.5s ease-out forwards;
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-  opacity: 0;
 }
