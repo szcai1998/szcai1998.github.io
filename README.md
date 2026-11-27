@@ -1,27 +1,24 @@
-# AIvise and Sage Cai’s technology blog
+# Sage Cai’s technology blog
 
-This repository hosts the AIvise site at `/` and Sage Cai’s personal blog at `/blog/`.
+Sage Cai’s personal technology blog is published at [szcai1998.github.io](https://szcai1998.github.io/). The homepage links to [Centaur Academy](https://centauracademy.nl/).
 
-## Develop locally
+## Preview locally
 
-Use Node.js 24 and npm.
+From the repository root, serve the static HTML with Python 3:
 
 ```sh
-npm ci
-npm run dev
+python3 -m http.server 8000 --directory site
 ```
 
-Run `npm run lint` to check the React and TypeScript code. Run `npm run build` to generate `dist/`, and `npm run preview` to serve that build locally.
+Open `http://localhost:8000/` to see the dashboard. The original `/blog/` URL redirects to the homepage. Articles keep their URLs under `/blog/`.
 
 ## Add an article
 
-1. Create `blog/<article-slug>/index.html` with the complete article HTML. Vite discovers article directories automatically.
-2. Keep styles and scripts in the HTML if the article is self-contained. Put any accompanying files under `public/blog/<article-slug>/` and reference them by their public URLs, such as `/blog/<article-slug>/diagram.webp`.
-3. Add a card to the appropriate topic in `blog/index.html`. For a new topic, add a heading and a matching link in the Topics list.
-4. Link back to `/blog/` from the article. Open the article directly in the production preview after building.
+1. Put the article HTML at `site/blog/<slug>/index.html`. Save any supporting files in the same directory.
+2. Link back to `/` from the article.
+3. Add the article to the appropriate topic in `site/index.html`. For a new topic, add a heading and a matching link under Topics.
+4. Preview the dashboard and the article locally before pushing.
 
-## Publish to GitHub Pages
+## Deploy
 
-In the GitHub repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow checks the code, builds it, and deploys `dist/` on pushes to `main`. You can also run the workflow manually on `main`.
-
-The build creates HTML entry points for the existing AIvise routes, the blog dashboard, and each article. A direct visit or refresh works on GitHub Pages for these routes without a server rewrite.
+The repository’s Pages source is GitHub Actions. The workflow publishes the contents of `site/` on pushes to `main` and can also be run manually from the Actions tab.
