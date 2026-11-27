@@ -15,9 +15,15 @@ Open `http://localhost:8000/` to see the dashboard. The original `/blog/` URL re
 ## Add an article
 
 1. Put the article HTML at `site/blog/<slug>/index.html`. Save any supporting files in the same directory.
-2. Link back to `/` from the article.
+2. Follow an existing article header for the shared spacetime background and the responsive cover image. Link back to `/` from the article.
 3. Add the article to the appropriate topic in `site/index.html`. For a new topic, use an existing topic section as a template and add a matching link under Browse by topic.
 4. Preview the dashboard and the article locally before pushing.
+
+## Edit prose with Humanizer
+
+The Humanizer skill is in `.agents/skills/humanizer/`. Ask Codex to use `$humanizer` on a draft or selected passage. Include a sample of your writing if you want it to match your voice.
+
+The project uses [blader/humanizer 4.0.0](https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072) under the MIT license.
 
 ## Deploy
 
