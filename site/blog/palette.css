@@ -1,0 +1,12 @@
+:root {
+  --site-night: #080e19;
+  --site-chrome: #0b1220;
+  --site-panel: #0d1626;
+  --site-ink: #f1f4fc;
+  --site-secondary: #c9d3e8;
+  --site-muted: #a0afc8;
+  --site-border: #25334b;
+  --site-highlight: #bccaff;
+  --site-hero-fade: linear-gradient(0deg, var(--site-night), transparent 28% 87%, var(--site-night));
+  --site-hero-scrim: linear-gradient(90deg, var(--site-night) 3%, #080e19e6 25%, #080e1960 54%, #080e1928 75%, transparent);
+}

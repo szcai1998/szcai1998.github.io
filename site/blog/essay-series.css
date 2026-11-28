@@ -1,18 +1,55 @@
+@media screen {
+  :root, :root[data-theme="auto"] { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  header.essay-hero { color-scheme: dark; }
+
+  /* The inline essay palettes also provide fallbacks for older browsers. */
+  @supports (color: light-dark(white, black)) {
+    :root, :root[data-theme] {
+      --paper: light-dark(#fcfcf9, #0e1726);
+      --bg: var(--paper);
+      --panel: light-dark(#f1f4f5, #162235);
+      --ink: light-dark(#192a3b, #e5edf2);
+      --muted: light-dark(#596b7b, #a9b7c4);
+      --line: light-dark(#d6dfe4, #354654);
+      --border: var(--line);
+      --accent: light-dark(#126e79, #86d4d4);
+      --link: var(--accent);
+      --tint: light-dark(#edf1f2, #202e42);
+      --code: var(--panel);
+    }
+  }
+
+  .topbar {
+    color-scheme: dark;
+    color: var(--site-ink);
+    background: var(--site-chrome);
+    border-color: var(--site-border);
+  }
+
+  .topbar .brand { color: var(--site-highlight); }
+  .topbar :is(.theme-control, .bar-sep) { color: var(--site-secondary); }
+  .topbar select {
+    color: var(--site-ink);
+    background: var(--site-panel);
+    border-color: var(--site-border);
+  }
+}
+
 header.essay-hero {
-  --essay-ink: #f1f4fc;
-  --essay-muted: #c6d2e8;
+  --essay-ink: var(--site-ink);
+  --essay-muted: var(--site-secondary);
+  --essay-artwork: url("spacetime-medium.webp");
   max-width: none;
   margin-inline: 0;
   padding-inline: max(1.25rem, calc((100% - 70rem) / 2));
   color: var(--essay-ink);
-  background-color: #080e19;
-  background-image:
-    linear-gradient(90deg, #080e19f5, #080e19a8 58%, #080e1938),
-    linear-gradient(0deg, #080e19 3%, transparent 76%),
-    url("spacetime-medium.webp");
-  background-position: center, center, center 45%;
+  background-color: var(--site-night);
+  background-image: var(--site-hero-fade), var(--site-hero-scrim), var(--essay-artwork);
+  background-position: center, center, center 52%;
   background-size: cover;
-  border-bottom: 1px solid #283951;
+  border-bottom: 1px solid var(--site-border);
 }
 
 .essay-hero .hero-top,
@@ -32,7 +69,7 @@ header.essay-hero {
 
 .essay-hero h1 span,
 .essay-hero h1 em {
-  color: #c0ceff;
+  color: var(--site-highlight);
 }
 
 .essay-hero .hero-mark {
@@ -51,7 +88,7 @@ header.essay-hero {
   margin-block-start: clamp(1.25rem, 3vw, 2.25rem);
   border: 1px solid #354965;
   border-radius: 0.75rem;
-  background: #0d1626;
+  background: var(--site-panel);
 }
 
 .essay-cover img {
@@ -67,10 +104,7 @@ table.benchmark-table { min-width: 0; }
 
 @media (min-width: 48rem) {
   header.essay-hero {
-    background-image:
-      linear-gradient(90deg, #080e19f5, #080e19a8 58%, #080e1938),
-      linear-gradient(0deg, #080e19 3%, transparent 76%),
-      url("spacetime.webp");
+    --essay-artwork: url("spacetime.webp");
   }
 }
 
