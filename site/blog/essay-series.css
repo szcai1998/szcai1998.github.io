@@ -98,6 +98,66 @@ header.essay-hero {
   object-fit: cover;
 }
 
+.essay-hero .essay-updated {
+  display: block;
+  margin-block-start: 0.3rem;
+  color: var(--essay-muted);
+  font-size: 0.9em;
+}
+
+.essay-reading {
+  margin-block: 1.5rem 2rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--panel);
+  font: 0.94rem/1.55 system-ui, sans-serif;
+}
+.essay-reading .essay-reading-label {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+.essay-reading ul {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+.essay-reading li + li { margin-block-start: 0.3rem; }
+.essay-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+.essay-reading a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.essay-reading li span { color: var(--muted); }
+
+.sim .figure-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 0.85rem/1.5 system-ui, sans-serif;
+}
+.sim .figure-key svg { flex: none; width: 1.8rem; height: 0.7rem; margin: 0; }
+.figure-key li { display: flex; align-items: center; gap: 0.35rem; }
+.figure-key .curve { fill: none; stroke: var(--blue); stroke-width: 2.8; }
+:is(.diagram, .figure-key) .curve.ideal { stroke: var(--muted); }
+:is(.diagram, .figure-key) .curve.teal-curve { stroke: var(--accent); }
+.curve.long-dash { stroke-dasharray: 8 4; }
+.curve.short-dash { stroke-dasharray: 3 3; }
+.sim .diagram .axis { fill: none; }
+.sim .metric output { float: none; }
+
+.benchmark-notes {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--panel);
+}
+.benchmark-notes dt { font-weight: 700; }
+.benchmark-notes dd { margin: 0.2rem 0 0.75rem; }
+.benchmark-notes dd:last-child { margin-block-end: 0; }
+.proof-example { margin-block: 1rem; }
+.proof-example summary { color: var(--accent); cursor: pointer; }
+
 table.benchmark-table { min-width: 0; }
 .benchmark-table th,
 .benchmark-table td { overflow-wrap: normal; }
@@ -112,6 +172,7 @@ table.benchmark-table { min-width: 0; }
   header.essay-hero { padding-inline: 1rem; }
   .essay-cover { aspect-ratio: 2.3 / 1; border-radius: 0.55rem; }
   .essay-cover img { object-fit: contain; }
+  :is(#reliability-plot, #trials-plot) text { font-size: 19px; }
   .benchmark-table th,
   .benchmark-table td { padding: 0.55rem 0.4rem; }
 }
@@ -128,4 +189,5 @@ table.benchmark-table { min-width: 0; }
     color: #333;
   }
   .essay-cover { display: none; }
+  .essay-hero .essay-updated { color: #333; }
 }
