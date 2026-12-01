@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Sage Cai’s Technology Blog</title>
+    <link>https://szcai1998.github.io/</link>
+    <description>Sage Cai’s personal technology blog. Illustrated essays on robotics, AI, and the engineering behind them.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://szcai1998.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Story of Modern Mathematical AI: From Symbolic Computation to Autonomous Mathematical Discovery</title>
+      <link>https://szcai1998.github.io/blog/modern-mathematical-ai/</link>
+      <guid isPermaLink="true">https://szcai1998.github.io/blog/modern-mathematical-ai/</guid>
+      <description>An illustrated technical research essay on mathematical reasoning, reinforcement learning, formal proof, search, and autonomous mathematical discovery.</description>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The Story of Modern AI Agents: From Language Models to Autonomous Agent Teams</title>
+      <link>https://szcai1998.github.io/blog/modern-ai-agents/</link>
+      <guid isPermaLink="true">https://szcai1998.github.io/blog/modern-ai-agents/</guid>
+      <description>An illustrated technical research synthesis on models, agents, harness engineering, autonomy and agent teams.</description>
+      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The Story of Modern World Models</title>
+      <link>https://szcai1998.github.io/blog/modern-world-models/</link>
+      <guid isPermaLink="true">https://szcai1998.github.io/blog/modern-world-models/</guid>
+      <description>2026 research synthesis of predictive intelligence, JEPA, neural simulation, model-based planning and embodied AI.</description>
+      <pubDate>Sun, 13 Sep 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The Story of Modern Robotics: From Programmed Machines to Physical Intelligence</title>
+      <link>https://szcai1998.github.io/blog/modern-robotics/</link>
+      <guid isPermaLink="true">https://szcai1998.github.io/blog/modern-robotics/</guid>
+      <description>An illustrated technical essay on robot foundation models, VLA, world-action models, embodied memory, physical prompting and the future of robotics.</description>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

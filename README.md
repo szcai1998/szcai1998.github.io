@@ -17,7 +17,9 @@ Open `http://localhost:8000/` to see the dashboard. The original `/blog/` URL re
 1. Put the article HTML at `site/blog/<slug>/index.html`. Save any supporting files in the same directory.
 2. Follow an existing article header for the shared spacetime background and the responsive cover image. Link back to `/` from the article. Open with the topic or a concrete example. Put source counts, selection notes, and other research details alongside the references.
 3. Add the article to the appropriate topic in `site/index.html`. For a new topic, use an existing topic section as a template and add a matching link under Browse by topic.
-4. Preview the dashboard and the article locally before pushing.
+4. Set the article’s canonical URL, preview metadata, and RSS autodiscovery link. Keep the publication and revision dates consistent in the article metadata, masthead, and homepage card.
+5. Run `python3 scripts/publishing.py` to update the RSS feed and sitemap. Commit both generated files with the article.
+6. Preview the dashboard and article locally, then run `python3 scripts/publishing.py --check` before pushing.
 
 ## Edit prose with Humanizer
 
@@ -33,3 +35,5 @@ The project uses [blader/humanizer 4.0.0](https://github.com/blader/humanizer/tr
 ## Deploy
 
 The repository’s Pages source is GitHub Actions. The workflow publishes the contents of `site/` on pushes to `main` and can also be run manually from the Actions tab.
+
+The publishing check runs on pull requests and before a Pages deployment. It catches stale discovery files, mismatched dates, and broken local links. The RSS feed and sitemap are served at `/feed.xml` and `/sitemap.xml`.
