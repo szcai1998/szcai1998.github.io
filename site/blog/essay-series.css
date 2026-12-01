@@ -126,6 +126,54 @@ header.essay-hero {
 .essay-reading a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .essay-reading li span { color: var(--muted); }
 
+figure.essay-example {
+  margin-block: 1.4rem 1.8rem;
+  padding: clamp(0.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--panel);
+  font: 0.95rem/1.5 system-ui, sans-serif;
+}
+.essay-example > figcaption {
+  margin: 0 0 0.8rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+}
+.essay-example figcaption strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+.essay-example > :is(ol, dl) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+.essay-example :is(li, dl > div) {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+.essay-example li { list-style-position: inside; }
+.essay-example li::marker { color: var(--accent); font-weight: 650; }
+.essay-example dt { font-weight: 650; }
+.essay-example :is(li span, dd) {
+  display: block;
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.essay-method { margin-block: 1rem; }
+.essay-method summary { color: var(--accent); cursor: pointer; }
+.essay-method pre { overflow-x: auto; }
+
 .sim .figure-key {
   display: flex;
   flex-wrap: wrap;

@@ -25,6 +25,11 @@ The Humanizer skill is in `.agents/skills/humanizer/`. Ask Codex to use `$humani
 
 The project uses [blader/humanizer 4.0.0](https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072) under the MIT license.
 
+## Writing resources
+
+- [Technical blog research](docs/technical-blog-research.md) collects examples from Alammar, Weng, Distill, Karpathy, and others, with exercises to try.
+- [Editorial guide](docs/editorial-guide.md) covers planning, editing, and checking an essay for this series.
+
 ## Deploy
 
 The repository’s Pages source is GitHub Actions. The workflow publishes the contents of `site/` on pushes to `main` and can also be run manually from the Actions tab.

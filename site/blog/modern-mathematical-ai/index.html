@@ -15,8 +15,17 @@
 </header><div class="shell"><aside class="toc"><h2>IN THIS ARTICLE</h2><nav aria-label="Table of contents"><a href="#origins"><span>I</span>From symbolic to neural mathematics</a><a href="#learning"><span>II</span>Learning and strategic search</a><a href="#agents"><span>III</span>Formal proof and mathematical agents</a><a href="#discovery"><span>IV</span>Mathematical discovery</a><a href="#systems"><span>V</span>Evaluation and system architecture</a><a href="#future"><span>VI</span>Limits and future</a><a href="#references"><span>—</span>References</a><a href="#appendix"><span>A</span>Research appendix</a></nav></aside><main id="main"><div class="abstract">
 <p>A proof checker can catch an invalid step as soon as you give it a formal argument. Before it can check anything, someone has to find an argument worth trying.</p>
 <p>Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int xe^x\,dx</annotation></semantics></math>. A symbolic system can calculate that integral using known rules. Proving that there are infinitely many primes calls for a valid sequence of deductions. Finding a new theorem about where primes occur also calls for exploration, useful abstractions, and a way to check whether anyone has proved it before.</p>
-<p>A modern mathematical AI system can propose a route, try it, and revise it when a step fails. It can look up related work, run an experiment, or send a formal argument to a proof checker. Learned heuristics help it choose what to try. Exact computation and formal checks help it tell whether the attempt worked.</p>
+<p>A mathematical AI system can search for a proof and send a candidate to a checker. The checker can establish that the formal statement follows from its assumptions. To count the work as a discovery, you also have to establish what is new and why it matters.</p>
 </div>
+<figure class="essay-example" id="fig-1">
+  <figcaption><strong>Figure 1. From an idea to a proof</strong>Euclid’s argument gives a concrete test case. Take the prime list 2, 3, 5, 7, 11, and 13.</figcaption>
+  <ol>
+    <li><strong>Compute</strong><span>Multiply the listed primes and add one. The result is 30,031.</span></li>
+    <li><strong>Find a witness</strong><span>Search for a prime divisor. Here, 59 × 509 = 30,031.</span></li>
+    <li><strong>Check the reasoning</strong><span>Verify that 59 is prime and that each listed prime leaves remainder 1, so 59 is outside the list.</span></li>
+    <li><strong>Ask what is new</strong><span>The same argument works for any finite list once we know the product plus one has a prime divisor. Euclid already supplied the idea. A claim of discovery needs a new result or argument.</span></li>
+  </ol>
+</figure>
 <nav class="essay-reading" aria-labelledby="essay-quick-links">
   <p class="essay-reading-label" id="essay-quick-links">Key sections</p>
   <ul>
@@ -25,7 +34,7 @@
     <li><a href="#systems">How mathematical AI is evaluated</a></li>
   </ul>
 </nav>
-<figure class="diagram" id="fig-1"><svg aria-label="Computation; Problem-solving; Theorem proving; Discovery" class="math-diagram" role="img" viewbox="0 0 500 298" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr-1" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"></path></marker></defs><rect fill="var(--muted)" fill-opacity=".10" height="54" rx="8" stroke="var(--muted)" stroke-width="1.3" width="370" x="65" y="5"></rect><text fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle" x="250.0" y="27.0">Computation</text><text fill="var(--muted)" font-size="11" font-weight="400" text-anchor="middle" x="250.0" y="47.0">Known procedure → result</text><line marker-end="url(#arr-1)" stroke="var(--muted)" stroke-width="1.6" x1="250" x2="250" y1="59" y2="77"></line><rect fill="var(--blue)" fill-opacity=".10" height="54" rx="8" stroke="var(--blue)" stroke-width="1.3" width="370" x="65" y="77"></rect><text fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle" x="250.0" y="99.0">Problem-solving</text><text fill="var(--muted)" font-size="11" font-weight="400" text-anchor="middle" x="250.0" y="119.0">Problem → strategy → answer</text><line marker-end="url(#arr-1)" stroke="var(--muted)" stroke-width="1.6" x1="250" x2="250" y1="131" y2="149"></line><rect fill="var(--purple)" fill-opacity=".10" height="54" rx="8" stroke="var(--purple)" stroke-width="1.3" width="370" x="65" y="149"></rect><text fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle" x="250.0" y="171.0">Theorem proving</text><text fill="var(--muted)" font-size="11" font-weight="400" text-anchor="middle" x="250.0" y="191.0">Assumptions → deduction → theorem</text><line marker-end="url(#arr-1)" stroke="var(--muted)" stroke-width="1.6" x1="250" x2="250" y1="203" y2="221"></line><rect fill="var(--accent)" fill-opacity=".10" height="54" rx="8" stroke="var(--accent)" stroke-width="1.3" width="370" x="65" y="221"></rect><text fill="var(--ink)" font-size="14" font-weight="650" text-anchor="middle" x="250.0" y="243.0">Discovery</text><text fill="var(--muted)" font-size="11" font-weight="400" text-anchor="middle" x="250.0" y="263.0">Exploration → conjecture → proof</text></svg><figcaption><strong>Figure 1.</strong> Four qualitative levels of mathematical capability; not a standardized scale.</figcaption></figure>
+
 <section aria-labelledby="origins-title" id="origins"><h2 class="chapter-title" id="origins-title">I. From symbolic mathematics to neural reasoning</h2>
 <h3 id="mathematics-as-a-computational-process">Mathematics as a
 computational process</h3>
@@ -441,7 +450,7 @@ claims. A language model can produce polished arguments containing
 exactly such defects.</p>
 <h3 id="lean-separating-generation-from-logical-acceptance">Lean:
 separating generation from logical acceptance</h3>
-<p>To see what Lean would have to check, take the prime list 2, 3, 5, 7, 11, and 13. Its product plus one is 30,031. The claim is that there is a prime outside the list. One witness is 59.</p>
+<p>In the <a href="#fig-1">opening example</a>, 59 is the proposed witness. A proof checker would still need explicit justifications that 59 is prime, that it divides 30,031, and that it lies outside the original list.</p>
 <ol>
   <li>Check that 59 is prime. None of the primes up to its square root, namely 2, 3, 5, and 7, divides it.</li>
   <li>Check that 59 divides 30,031, since 59 × 509 = 30,031.</li>
@@ -1260,7 +1269,7 @@ computation; libraries preserve knowledge. With exact checks, mathematical corre
 the intelligence that generates mathematics.</p>
 <div class="closing">
 <div aria-label="Mathematical equation" class="math display" role="region" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mtable><mtr><mtd columnalign="center" style="text-align: center"><mtext mathvariant="normal">Mathematical AI</mtext><mo>=</mo><mtext mathvariant="normal">Learned intuition</mtext><mo>+</mo><mtext mathvariant="normal">Strategic search</mtext></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>+</mi><mtext mathvariant="normal">Exact computation</mtext><mo>+</mo><mtext mathvariant="normal">Formal verification</mtext><mo>+</mo><mtext mathvariant="normal">Cumulative knowledge</mtext></mtd></mtr></mtable></menclose><annotation encoding="application/x-tex">\boxed{\begin{gathered}\text{Mathematical AI}=\text{Learned intuition}+\text{Strategic search}\\+\text{Exact computation}+\text{Formal verification}+\text{Cumulative knowledge}\end{gathered}}</annotation></semantics></math></div>
-<p>Solving individual problems is one step. The longer-term question is whether machines can produce results that other mathematicians can verify and build on.</p>
+<p>When a report announces a mathematical result, ask for the exact statement, the proof or certificate, and what the system contributed. An existing theorem can gain a new machine-checkable proof. A discovery also needs evidence of novelty, and a reader needs enough context to tell what the result makes possible.</p>
 </div>
 </section>
 <nav class="essay-reading" aria-labelledby="essay-series-links">

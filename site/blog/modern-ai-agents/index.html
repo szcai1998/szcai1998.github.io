@@ -15,9 +15,19 @@ p:has(>math[display=block]){display:block;overflow-x:auto;max-width:100%;padding
 model</a><a href="#autonomy"><span>IV</span>From agents to reliable autonomous systems</a><a href="#teams"><span>V</span>The emergence of autonomous agent teams</a><a href="#frontier"><span>VI</span>Adaptive intelligence, system design and the
 frontier</a><a href="#references"><span>—</span>References</a><a href="#appendix"><span>A</span>Source reviews</a><a href="#reading"><span>C</span>Reading sequence</a></nav></aside><main id="main"><div class="abstract">
 <p>Give a modern AI agent a failing software test. It can read the failure, inspect the code, try a fix, and run the test again. The result tells it whether to keep going or change course.</p>
-<p>That loop depends on the system around the language model. The harness gives the agent tools and a place to work. Saved state lets it pick up after an interruption, and checks help it decide which changes worked. Feedback from past runs can improve how it approaches future tasks.</p>
-<p>Imagine the agent finds an off-by-one error and edits the code. Its session ends before it can rerun the test. The next session picks up the original failure and the saved patch, runs the test, and hands the diff and results to a reviewer. The reviewer tries a boundary case the original test missed. Each handoff depends on a record the next agent can inspect.</p>
+<p>Suppose the test catches an export that drops its final row. An agent patches the loop, then its session ends before the test runs. Whether work can continue depends on the harness, the software that gives the model tools and records their results. A second agent can help if it has enough of that record to try a check worth running.</p>
 </div>
+<figure class="essay-example" id="fig-1">
+  <figcaption><strong>Figure 1. A failing test across two sessions</strong>An illustrative trace. The work passes between sessions as files and test results the next agent can inspect.</figcaption>
+  <ol>
+    <li><strong>Test fails</strong><span>The saved output says the export is missing its last row.</span></li>
+    <li><strong>Patch saved</strong><span>The agent edits the loop. Its session ends with the test run still pending.</span></li>
+    <li><strong>Run resumed</strong><span>The next session checks the diff, reruns the test, and records the result.</span></li>
+    <li><strong>Review handed off</strong><span>The reviewer sees the original failure and the new result, then tries an empty export.</span></li>
+  </ol>
+</figure>
+<p>The payoff from adding a reviewer depends on the work it can do. That pattern shows up in <a href="#fig-24">a study of agent-team architectures</a>. Centralized teams gained 28.22 percentage points over the single-agent mean on Finance Agent and lost 28.61 points on PlanCraft. The tested tasks rewarded different approaches to coordination.</p>
+
 <nav class="essay-reading" aria-labelledby="essay-quick-links">
   <p class="essay-reading-label" id="essay-quick-links">Key sections</p>
   <ul>
@@ -27,7 +37,7 @@ frontier</a><a href="#references"><span>—</span>References</a><a href="#append
     <li><a href="#what-happened-when-researchers-scaled-agent-teams">When more agents help</a></li>
   </ul>
 </nav>
-<figure class="agent-fig" id="fig-1"><svg aria-label="Architectural progression: cumulative capabilities, not a strict chronology. The final stage is an emerging frontier." class="diagram" role="img" viewBox="0 0 620 488"><defs><marker id="ar1" markerHeight="6" markerWidth="6" orient="auto-start-reverse" refX="8" refY="5" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"></path></marker></defs><path class="edge" d="M310.0 66 V74.0 H310.0 V82" marker-end="url(#ar1)"></path><path class="edge" d="M310.0 134 V142.0 H310.0 V150" marker-end="url(#ar1)"></path><path class="edge" d="M310.0 202 V210.0 H310.0 V218" marker-end="url(#ar1)"></path><path class="edge" d="M310.0 270 V278.0 H310.0 V286" marker-end="url(#ar1)"></path><path class="edge" d="M310.0 338 V346.0 H310.0 V354" marker-end="url(#ar1)"></path><path class="edge" d="M310.0 406 V414.0 H310.0 V422" marker-end="url(#ar1)"></path><rect class="node" height="52" rx="7" width="290" x="165.0" y="14"></rect><text font-size="13.0" font-weight="650" text-anchor="middle" x="310.0" y="34">Generative AI</text><text class="secondary" font-size="11.0" text-anchor="middle" x="310.0" y="51">Learn representations and generate outputs</text><rect class="node blue" height="52" rx="7" width="290" x="165.0" y="82"></rect><text font-size="13.0" font-weight="650" text-anchor="middle" x="310.0" y="102">Reasoning AI</text><text class="secondary" font-size="11.0" text-anchor="middle" x="310.0" y="119">Allocate computation to problem-solving</text><rect class="node blue" height="52" rx="7" width="290" x="165.0" y="150"></rect><text font-size="13.0" font-weight="650" text-anchor="middle" x="310.0" y="170">AI agent</text><text class="secondary" font-size="11.0" text-anchor="middle" x="310.0" y="187">Interact with an environment</text><rect class="node teal" height="52" rx="7" width="290" x="165.0" y="218"></rect><text font-size="13.0" font-weight="650" text-anchor="middle" x="310.0" y="238">Agent harness</text><text class="secondary" font-size="11.0" text-anchor="middle" x="310.0" y="255">Organize context, tools, memory and control</text><rect class="node teal" height="52" rx="7" width="290" x="165.0" y="286"></rect><text font-size="13.0" font-weight="650" text-anchor="middle" x="310.0" y="306">Autonomous agent</text><text class="secondary" font-size="11.0" text-anchor="middle" x="310.0" y="323">Sustain, verify and recover work</text><rect class="node purple" height="52" rx="7" width="290" x="165.0" y="354"></rect><text font-size="13.0" font-weight="650" text-anchor="middle" x="310.0" y="374">Agent team</text><text class="secondary" font-size="11.0" text-anchor="middle" x="310.0" y="391">Coordinate intelligent processes</text><rect class="node purple" height="52" rx="7" width="290" x="165.0" y="422"></rect><text font-size="13.0" font-weight="650" text-anchor="middle" x="310.0" y="442">Adaptive collective intelligence</text><text class="secondary" font-size="11.0" text-anchor="middle" x="310.0" y="459">Improve capabilities over time</text></svg><figcaption><strong>Figure 1.</strong> Architectural progression: cumulative capabilities, not a strict chronology. The final stage is an emerging frontier.</figcaption></figure>
+
 <section id="foundations"><div class="section-index">PART I</div><h2>From classical agents to reasoning models</h2>
 <h3 id="before-language-models-the-original-idea-of-an-agent">1. Before
 language models: the original idea of an agent</h3>
@@ -855,8 +865,50 @@ not a general productivity comparison.</p>
 <h4 id="googles-controlled-evidence-architecture-must-match-problem-structure">Google’s
 controlled evidence: architecture must match problem structure</h4>
 <p>Kim and colleagues evaluate 260 configurations across six benchmarks in the peer-reviewed study <em>Capable language models can outgrow the benefits of collaboration</em>. <a class="cite" href="#ref-A11">[A11]</a></p>
-<figure class="agent-fig" id="fig-24"><svg aria-label="Relative performance on financial reasoning and sequential planning" class="diagram" role="img" viewBox="0 0 620 185"><text font-size="13" x="12" y="18">Finance Agent · centralized</text><path class="axis" d="M310 28V152"></path><rect class="teal-fill" height="26" rx="3" width="242.7" x="310" y="32"></rect><text font-size="13" font-weight="650" x="561" y="50">+80.9%</text><text font-size="13" x="12" y="93">PlanCraft · tested team configurations</text><rect class="red-fill" height="26" opacity=".4" rx="3" width="210" x="100" y="105"></rect><rect class="red-fill" height="26" rx="3" width="117" x="193" y="105"></rect><text font-size="12" text-anchor="end" x="93" y="122">−70%</text><text font-size="12" x="195" y="145">−39%</text><text font-size="11" text-anchor="middle" x="310" y="166">0%</text><text class="secondary" font-size="11" x="12" y="181">Relative change vs. single-agent baseline</text></svg><figcaption><strong>Figure 24.</strong> Relative change from the single-agent mean on Finance Agent and PlanCraft. The PlanCraft range spans tested architectures. <a href="https://github.com/ybkim95/agent-scaling/blob/main/data/Source_Data_Fig1_Fig2.csv">Source data for Figures 1 and 2 of the study</a>.</figcaption></figure>
-<p>On Finance Agent, centralized coordination averaged 63.11% versus 34.89% for a single agent, an 80.9% relative improvement. On PlanCraft, the single agent averaged 56.78% and the tested team architectures averaged 17.03% to 34.61%, relative declines of about 39% to 70%.</p>
+<figure class="agent-fig" id="fig-24">
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="fig-24-caption">
+    <table class="benchmark-table">
+      <thead>
+        <tr><th scope="col">Benchmark</th><th scope="col">Single agent</th><th scope="col">Centralized team</th><th scope="col">Change</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Finance Agent</th><td>34.89%</td><td>63.11%</td><td>+28.22 pp</td></tr>
+        <tr><th scope="row">PlanCraft</th><td>56.78%</td><td>28.17%</td><td>−28.61 pp</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption id="fig-24-caption"><strong>Figure 24.</strong> Unweighted means recalculated from the authors’ data for Figures 1 and 2. Each mean uses nine model-level scores for that benchmark and architecture. Differences are percentage points computed before rounding. <a href="https://github.com/ybkim95/agent-scaling/blob/8673d6a8d5a764a07b08e4283492380d80257223/data/Source_Data_Fig1_Fig2.csv">Pinned source data</a>.</figcaption>
+</figure>
+<p>The centralized team’s gain on Finance Agent is about 81% relative to the single-agent mean. On PlanCraft, the four tested teams averaged 17.03% to 34.61%, declines of about 39% to 70% relative to their single-agent baseline. These are averages across models for these tasks. To decide whether to add a reviewer to your own system, test a fixed set of cases and record what the reviewer catches, what it breaks, and what it costs.</p>
+<details class="essay-method" id="recalculate-agent-scores">
+  <summary>Recalculate the benchmark comparison in Python</summary>
+  <p>Run this script with Python 3 and internet access. It downloads the pinned CSV and averages the published scores for each architecture. The original task runs have already been aggregated in the source file.</p>
+  <pre><code>import csv
+from collections import defaultdict
+from io import TextIOWrapper
+from statistics import mean
+from urllib.request import urlopen
+
+url = (
+    &quot;https://raw.githubusercontent.com/ybkim95/agent-scaling/&quot;
+    &quot;8673d6a8d5a764a07b08e4283492380d80257223/&quot;
+    &quot;data/Source_Data_Fig1_Fig2.csv&quot;
+)
+scores = defaultdict(list)
+with urlopen(url) as response:
+    for row in csv.DictReader(TextIOWrapper(response, encoding=&quot;utf-8&quot;)):
+        key = (row[&quot;dataset&quot;], row[&quot;architecture&quot;])
+        scores[key].append(float(row[&quot;performance&quot;]))
+
+for dataset in (&quot;finance-agent&quot;, &quot;plancraft-test&quot;):
+    baseline = mean(scores[dataset, &quot;single-agent&quot;])
+    print(dataset)
+    for (name, architecture), values in sorted(scores.items()):
+        if name == dataset:
+            score = mean(values)
+            delta = 100 * (score - baseline)
+            print(f&quot;  {architecture}: {score:.2%} ({delta:+.2f} pp)&quot;)</code></pre>
+</details>
 <p>The reviewer in the failing-test example starts with the failure, the diff, and the test results. With that record, it can spend its time checking a boundary case instead of reconstructing the previous session. In the study’s SWE-bench Verified subset, the single-agent mean was 48.75%, and the four team configurations scored 42.50% to 48.13%. Those averages give a reason to measure what a reviewer adds for this kind of task. <a href="https://github.com/ybkim95/agent-scaling/blob/main/data/Source_Data_Fig1_Fig2.csv">Released data</a>.</p>
 <h3 id="learning-to-orchestrate">20. Learning to orchestrate</h3>
 <p>Moonshot AI’s Kimi K2.5 technical report introduces Agent Swarm and
@@ -1358,7 +1410,7 @@ evaluation science for evidence of reliability.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Agentic systems engineering studies the whole system in which a model runs. It asks how learning and reasoning work alongside memory, action, verification, coordination and adaptation.</p>
+<p>For the failing export test, I’d start by checking that one agent can save the patch, resume the pending test, and explain the result from its log. A reviewer earns its place when it catches cases the original loop misses often enough to justify another run. Measure that on the tasks the system will actually do.</p>
 </section>
 <nav class="essay-reading" aria-labelledby="essay-series-links">
   <p class="essay-reading-label" id="essay-series-links">Explore the series</p>
